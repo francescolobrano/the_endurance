@@ -398,8 +398,11 @@ function render(){
 /* 0.9.1: Phone view: the page of the phone (http://127.0.0.1:<port>/) in a frame the size of a phone.
    It is loaded only while this tab is open and the monitor runs, and emptied as soon as one of the two stops (nothing more is read). */
 var PH_URL="";
-function phH(){var f=$("phFrame"),r=$("scroll").getBoundingClientRect(),y=f.getBoundingClientRect().top;
-  f.style.height=Math.max(320,Math.floor(r.bottom-y-6))+"px"}
+/* The window zoom (Menu > Zoom) must not enlarge the phone page: the box undoes it, so the page is always at phone size.
+   The height is measured against the button bar, which is outside the zoomed area. */
+function phH(){var f=$("phFrame"),b=$("phBox");b.style.zoom=1/ZOOMS[zoomName()];
+  var y=f.getBoundingClientRect().top,bt=document.querySelector(".bar").getBoundingClientRect().top;
+  f.style.height=Math.max(320,Math.floor(bt-y-6))+"px"}
 function updPhone(s){
   var on=TAB==="phone"&&s.running, u=on?"http://127.0.0.1:"+s.port+"/":"";
   if(u!==PH_URL){PH_URL=u;$("phFrame").src=u||"about:blank"}
@@ -765,7 +768,7 @@ function showReset(){
 }
 var ZOOMS={small:1,normal:1.25,big:1.5};
 function zoomName(){var z=(ST&&ST.zoom)||"small";return ZOOMS[z]?z:"small"}
-function applyZoom(){$("scroll").style.zoom=ZOOMS[zoomName()]}
+function applyZoom(){$("scroll").style.zoom=ZOOMS[zoomName()];if(TAB==="phone"&&PH_URL)phH()}
 function showZoom(){
   var cur=zoomName();
   open_("zoom",head("Zoom")+'<div class="pt">Text size of this window. <b>small</b> is the original size; everything scales together.</div>'
