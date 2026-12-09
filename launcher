@@ -1,8 +1,8 @@
 #!/bin/bash
-# The Endurance 0.9.0 - control window (Endurance style, same look as the browser page): status, monitoring times menu, purge RAM, OSC monitor, Start / Stop.
+# The Endurance 0.9.1 - control window (Endurance style, same look as the browser page): status, monitoring times menu, purge RAM, OSC monitor, Start / Stop.
 # Also: "launcher --status" and "launcher --do <command>" (used by the window). If the window cannot open, a plain dialog version is used.
 # It does not open the browser. The monitor is viewed from the phone.
-VER="0.9.0"
+VER="0.9.1"
 # On Apple Silicon the app may start under Rosetta (translated); the graphic window needs a native process.
 if [ "$1" != "--status" ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null)" = "1" ] && [ -z "$DP_NATIVE" ]; then
   export DP_NATIVE=1
@@ -160,7 +160,7 @@ ERR=""
 start_it() {
   mkdir -p "$(dirname "$LOG")" 2>/dev/null
   pkill -f "qlab_timers\\.py$" 2>/dev/null; pkill -f "dummy_plug\\.py$" 2>/dev/null; sleep 1   # old copies of the previous script hold QLab's port
-  DP_SYS="$SYS" DP_APPS="$APPS" DP_QLAB="$QLAB" DP_PEERS="$PEERS" nohup $PY "$DIR/endurance.py" >"$LOG" 2>&1 </dev/null &
+  DP_SYS="$SYS" DP_APPS="$APPS" DP_QLAB="$QLAB" DP_PEERS="$PEERS" nohup "$PY" "$DIR/endurance.py" >"$LOG" 2>&1 </dev/null &
   for i in 1 2 3 4 5 6 7 8; do sleep 0.5; running && return 0; done
   ERR="Could not start The Endurance. $(tail -n 4 "$LOG" 2>/dev/null)"
   return 1
@@ -176,7 +176,7 @@ stop_it() {
 }
 
 # ---- purge RAM ----
-mem_line() { $PY "$DIR/endurance.py" --mem 2>/dev/null; }
+mem_line() { "$PY" "$DIR/endurance.py" --mem 2>/dev/null; }
 mem_text() {  # MEM line -> "used X GB of Y GB, pressure Z, swap W GB"
   local k a b c d
   while IFS='|' read -r k a b c d; do
@@ -208,12 +208,12 @@ apps_json() {  # stdin: APPS|name|gb|protected lines -> JSON array
 }
 do_memlist() {
   local mem list
-  mem="$(mem_line)"; list="$($PY "$DIR/endurance.py" --apps 2>/dev/null)"
+  mem="$(mem_line)"; list="$("$PY" "$DIR/endurance.py" --apps 2>/dev/null)"
   printf '{"cmd":"memlist","ok":true,"mem":"%s","apps":[%s]}\n' "$(jstr "$(mem_text "$mem")")" "$(apps_json <<< "$list")"
 }
 do_quitapp() {  # $1 = app name (must be in the list, QLab is protected)
   local name="$1" list before after still="false"
-  list="$($PY "$DIR/endurance.py" --apps 2>/dev/null)"
+  list="$("$PY" "$DIR/endurance.py" --apps 2>/dev/null)"
   if [ -z "$name" ] || ! printf '%s\n' "$list" | awk -F'|' -v n="$name" '$2==n{f=1} END{exit !f}'; then res quitapp false "That app is not running any more."; return; fi
   if [[ "$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')" == qlab* ]]; then res quitapp false "QLab is protected: quit it yourself."; return; fi
   before="$(mem_line)"
@@ -222,7 +222,7 @@ do_quitapp() {  # $1 = app name (must be in the list, QLab is protected)
   fi
   sleep 5
   after="$(mem_line)"
-  $PY "$DIR/endurance.py" --apps 2>/dev/null | awk -F'|' -v n="$name" '$2==n{f=1} END{exit !f}' && still="true"
+  "$PY" "$DIR/endurance.py" --apps 2>/dev/null | awk -F'|' -v n="$name" '$2==n{f=1} END{exit !f}' && still="true"
   printf '{"cmd":"quitapp","ok":true,"name":"%s","still":%s,"before":"%s","after":"%s"}\n' "$(jstr "$name")" "$still" "$(jstr "$(mem_text "$before")")" "$(jstr "$(mem_text "$after")")"
 }
 do_defcon_sens() {
@@ -355,15 +355,23 @@ do_keyset() {  # $1 = setting, $2 = value
   if [ "$(curl -s --max-time 3 -X POST -G --data-urlencode "k=$1" --data-urlencode "v=$2" "http://127.0.0.1:$PORT/keyset" 2>/dev/null)" = "ok" ]; then res keyset true "ok"; else res keyset false "Value not accepted for $1."; fi
 }
 
-do_qsync() {  # $1 = data | compare | apply
-  local out
-  need_run qsync || return
+# ---- keep awake: while The Endurance is open the Mac does not turn the display off, does not go to sleep and the screensaver does not start (battery or AC).
+# Nothing is changed in System Settings: it uses caffeinate, which ends with this app. The choice is remembered between launches.
+awake_stop() { local p; read -r p 2>/dev/null < "$UI_DIR/awake.pid"; p="${p//[^0-9]/}"; [ -n "$p" ] && kill "$p" 2>/dev/null; rm -f "$UI_DIR/awake.pid"; }
+awake_start() {
+  awake_stop
+  local m; read -r m 2>/dev/null < "$UI_DIR/main.pid"; m="${m//[^0-9]/}"
+  [ -n "$m" ] || return 1
+  nohup caffeinate -d -i -m -w "$m" >/dev/null 2>&1 &
+  echo $! > "$UI_DIR/awake.pid"
+  kill -0 $! 2>/dev/null
+}
+do_awake() {  # $1 = 1 | 0 (remembered between launches)
   case "$1" in
-    data) out="$(curl -s --max-time 3 "http://127.0.0.1:$PORT/qsyncdata" 2>/dev/null)"
-          case "$out" in "{"*"}") printf '{"cmd":"qsync","ok":true,"data":%s}\n' "$out" ;; *) res qsync false "The Endurance did not answer." ;; esac ;;
-    compare|apply) out="$(curl -s --max-time 170 -X POST "http://127.0.0.1:$PORT/qsync/$1" 2>/dev/null)"
-          if [ "$out" = "ok" ]; then res "qsync-$1" true "ok"; else res "qsync-$1" false "${out#error:}"; fi ;;
-    *) res qsync false "Unknown action." ;;
+    1) mkdir -p "$CFG_DIR" && printf '1' > "$CFG_DIR/awake"
+       if awake_start; then res awake true "ok"; else res awake false "Could not keep the Mac awake (caffeinate did not start)."; fi ;;
+    0) mkdir -p "$CFG_DIR" && printf '0' > "$CFG_DIR/awake"; awake_stop; res awake true "ok" ;;
+    *) res awake false "bad value" ;;
   esac
 }
 
@@ -394,7 +402,8 @@ status_json() {
     case "$EXTRA" in "{"*"}") ;; *) EXTRA="null" ;; esac
   fi
   case "$ST" in *'"osc_enabled": true'*) osc=true ;; esac
-  local ZM="" CACHE="$UI_DIR/nets.cache" NL="" ln
+  local ZM="" CACHE="$UI_DIR/nets.cache" NL="" ln AWK=false AP=""
+  read -r AP 2>/dev/null < "$UI_DIR/awake.pid"; AP="${AP//[^0-9]/}"; [ -n "$AP" ] && kill -0 "$AP" 2>/dev/null && AWK=true
   read -r ZM < "$CFG_DIR/zoom" 2>/dev/null; ZM="${ZM//[^a-z]/}"; ZM="${ZM:0:8}"
   if [ -f "$CACHE" ] && [ $(( $(date +%s) - $(stat -f %m "$CACHE" 2>/dev/null || echo 0) )) -lt 30 ]; then
     { IFS= read -r HOST; while IFS= read -r ln; do NL="$NL$ln"$'\n'; done; } < "$CACHE"
@@ -402,8 +411,8 @@ status_json() {
     HOST="$(scutil --get LocalHostName 2>/dev/null)"; NL="$(net_lines)"
     mkdir -p "$UI_DIR" 2>/dev/null && { printf '%s\n%s\n' "$HOST" "$NL" > "$CACHE.tmp" && mv "$CACHE.tmp" "$CACHE"; } 2>/dev/null
   fi
-  printf '{"version":"%s","running":%s,"osc":%s,"port":%s,"host":"%s","zoom":"%s","netsel":%s,"state":%s,"extra":%s,"times":{"sys":%s,"apps":%s,"qlab":%s,"peers":%s},"nets":[' \
-    "$VER" "$run" "$osc" "$PORT" "$(jstr "$HOST")" "$ZM" "$NS" "$ST" "$EXTRA" "$(fmt "$SYS")" "$(fmt "$APPS")" "$(fmt "$QLAB")" "$(fmt "$PEERS")"
+  printf '{"version":"%s","running":%s,"osc":%s,"port":%s,"host":"%s","zoom":"%s","awake":%s,"netsel":%s,"state":%s,"extra":%s,"times":{"sys":%s,"apps":%s,"qlab":%s,"peers":%s},"nets":[' \
+    "$VER" "$run" "$osc" "$PORT" "$(jstr "$HOST")" "$ZM" "$AWK" "$NS" "$ST" "$EXTRA" "$(fmt "$SYS")" "$(fmt "$APPS")" "$(fmt "$QLAB")" "$(fmt "$PEERS")"
   while IFS='|' read -r NAME IPA MODE RT; do
     [ -n "$IPA" ] || continue
     printf '%s{"name":"%s","ip":"%s","mode":"%s","router":"%s"}' "$sep" "$(jstr "$NAME")" "$(jstr "$IPA")" "$(jstr "$MODE")" "$(jstr "$RT")"; sep=","
@@ -454,9 +463,9 @@ do_cmd() {
     keyapp) do_keyapp "$1" ;;
     call) do_call "$1" ;;
     keyset) do_keyset "$1" "$2" ;;
-    qsync) do_qsync "$1" ;;
     mode) do_mode "$1" ;;
     zoom) do_zoom "$1" ;;
+    awake) do_awake "$1" ;;
     netsel) do_netsel "$1" "$2" ;;
     *) res "$c" false "Unknown command." ;;
   esac
@@ -569,6 +578,7 @@ esac
 cleanup() {
   trap - EXIT TERM HUP INT
   if [ -n "$WPID" ]; then kill "$WPID" 2>/dev/null; sleep 0.3; kill -9 "$WPID" 2>/dev/null; fi
+  awake_stop
   if ! pgrep -f "[e]ndurance_window\.js" >/dev/null 2>&1; then
     osc_post disable >/dev/null 2>&1
     stop_it >/dev/null 2>&1
@@ -583,6 +593,8 @@ pkill -f "[e]ndurance_window\.js" 2>/dev/null; pkill -f "[d]ummy_plug_window\.js
 mkdir -p "$UI_DIR" && rm -f "$UI_DIR"/*.json "$UI_DIR"/*.tmp 2>/dev/null
 T0=$(date +%s)
 rm -f "$UI_DIR/quit" "$UI_DIR/alive"
+echo $$ > "$UI_DIR/main.pid"
+read -r AW 2>/dev/null < "$CFG_DIR/awake"; [ "${AW//[^01]/}" = 1 ] && awake_start
 # the window runs as a child process; when this launcher ends for any reason (Cmd+Q, Dock quit, signal) the child is ended too
 WPID=""
 run_win() {

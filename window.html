@@ -30,12 +30,12 @@
   .credit{margin-top:8px;text-align:center;font-size:5.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
   /* nodi e core (come la pagina sul telefono) */
   .nodes{display:flex;justify-content:center;gap:10px}
-  .nd{position:relative;width:80px;height:64px;flex:none}
-  .nd svg{position:absolute;left:0;top:0;width:80px;height:64px;display:block}
+  .nd{position:relative;width:76px;height:76px;flex:none}   /* 0.9.1: regular octagon */
+  .nd svg{position:absolute;left:0;top:0;width:76px;height:76px;display:block}
   .nd polygon{fill:none;stroke:var(--c);stroke-width:2;stroke-linejoin:round}
-  .nt{position:absolute;left:0;top:0;width:80px;height:64px;box-sizing:border-box;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .nt{position:absolute;left:0;top:0;width:76px;height:76px;box-sizing:border-box;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
   .nc{font-size:8px;letter-spacing:.04em;color:var(--dim);line-height:9px;white-space:nowrap}
-  .nsub{position:absolute;left:0;top:48px;text-indent:.04em;font-size:4.5px;letter-spacing:.04em;text-align:center;width:100%;color:var(--dim);line-height:7px;white-space:nowrap;text-transform:uppercase}
+  .nsub{position:absolute;left:0;top:56px;text-indent:.04em;font-size:4.5px;letter-spacing:.04em;text-align:center;width:100%;color:var(--dim);line-height:7px;white-space:nowrap;text-transform:uppercase}
   .nv{font-size:20px;font-weight:700;line-height:22px;font-variant-numeric:tabular-nums}
   .ns{text-indent:.08em;font-size:8px;letter-spacing:.08em;color:var(--c);line-height:9px;white-space:nowrap}
   .nj{font-size:8px;color:var(--c);opacity:.7;line-height:10px;white-space:nowrap}
@@ -157,13 +157,20 @@
   .advb.s1{--c:#ffd60a}.advb.s2{--c:#ff8a00}.advb.s3{--c:#ff2d2d}
   #v_net .row .v{white-space:normal}
 body *{letter-spacing:.04em}#app .title.serif{font-size:21px;transform:scaleX(.68);letter-spacing:.03em}
+/* 0.9.1: Puffin dark skin, octagons everywhere: one continuous outline (as in Puffin 0.8.3) */
+.tag,.rb,.fl,.advb,.mt,.tile,.card,.dcard,.expl,.ifr,.warn{--q:4px;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M3 0.5L17 0.5L19.5 3L19.5 17L17 19.5L3 19.5L0.5 17L0.5 3Z' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='miter'/%3E%3C/svg%3E") 5 / 5px stretch;clip-path:polygon(var(--q) 0,calc(100% - var(--q)) 0,100% var(--q),100% calc(100% - var(--q)),calc(100% - var(--q)) 100%,var(--q) 100%,0 calc(100% - var(--q)),0 var(--q));border-color:transparent!important;background-clip:padding-box!important}.tag,.rb,.fl,.advb,.mt,.tile,.card,.dcard,.expl,.ifr,.warn{position:relative}.tag::before,.rb::before,.fl::before,.advb::before,.mt::before,.tile::before,.card::before,.dcard::before,.expl::before,.ifr::before,.warn::before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;background:var(--bc,currentColor);-webkit-mask-box-image:var(--m);mask-border:var(--m)}.advb,.mt,.tile,.card,.dcard,.expl,.ifr,.warn,#mute,.stop{--q:6px;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M5 0.5L25 0.5L29.5 5L29.5 25L25 29.5L5 29.5L0.5 25L0.5 5Z' fill='none' stroke='%23000' stroke-width='1' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 / 7px stretch}#alert b{--q:9px;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M7 1L33 1L39 7L39 33L33 39L7 39L1 33L1 7Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 10 / 10px stretch}.fl{--q:4px;--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M3 1L17 1L19 3L19 17L17 19L3 19L1 17L1 3Z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='miter'/%3E%3C/svg%3E") 6 / 6px stretch;--bc:#7a4300}.ifr.on .fl{--bc:#39ff88}.ifr,.card,.dcard{--bc:#7a4300}.ifr.on{--bc:#39ff88}.mt{--bc:#2ee6c8}.zm a{--bc:#7a4300}.zm a.on{--bc:#39ff88}#lost,.tag.dc1{--bc:transparent}select,.fld input{clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M5 0.5L25 0.5L29.5 5L29.5 25L25 29.5L5 29.5L0.5 25L0.5 5Z' fill='none' stroke='%23ff8a00' stroke-width='1' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 / 7px stretch}.fld input.bad{clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M5 0.5L25 0.5L29.5 5L29.5 25L25 29.5L5 29.5L0.5 25L0.5 5Z' fill='none' stroke='%23ff2d2d' stroke-width='1' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 / 7px stretch}.fld input.hot{clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Cpath d='M5 0.5L25 0.5L29.5 5L29.5 25L25 29.5L5 29.5L0.5 25L0.5 5Z' fill='none' stroke='%23ffd000' stroke-width='1' stroke-linejoin='miter'/%3E%3C/svg%3E") 7 / 7px stretch}
+/* 0.9.1: Phone view: the page of the phone, inside the window */
+#v_phone .hx{width:398px;max-width:100%;margin:0 auto;--c:#7a4300}
+#v_phone .hx>.in{padding:0;line-height:0}
+#phFrame{display:block;width:100%;height:600px;border:0;background:#000}
+#phMsg{text-align:center;padding:40px 8px}
 </style></head><body>
 <div id="app">
   <div id="scroll">
     <div class="head"><div class="brand">
       <svg viewBox="0 0 40 40" fill="none" stroke="#ff8a00" stroke-width="1.5" stroke-linejoin="round"><circle cx="20" cy="20" r="18" stroke-width="1.3"/><g transform="translate(19.6 20.6) scale(0.032) translate(-600 -532)" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M640 130 C705 130 760 150 790 178 L928 215 L800 258 L765 298 L730 322 C790 345 832 450 832 620 L830 800 L782 932 L470 932 L276 750 C275 600 330 420 440 330 C470 290 475 235 520 185 C560 148 600 130 640 130 Z" fill="#000" stroke="#000" stroke-width="75"/><path d="M640 130 C705 130 760 150 790 178 L928 215 L800 258 L765 298 L730 322 C790 345 832 450 832 620 L830 800 L782 932 L470 932 L276 750 C275 600 330 420 440 330 C470 290 475 235 520 185 C560 148 600 130 640 130 Z" stroke="#ff8a00" stroke-width="42.1875" fill="#000"/><path d="M725 328 C610 335 565 440 556 530 C552 620 570 650 566 700 L512 826 L428 862 L455 716 L405 590 C440 480 500 400 560 350 C610 316 670 318 725 328 Z" stroke="#ff8a00" stroke-width="42.1875"/><path d="M790 178 L742 218 L800 258 M742 226 L920 214" stroke="#ff8a00" stroke-width="42.1875"/></g></svg>
       <div class="title serif">The Endurance</div></div><div class="ver" id="ver"></div></div>
-    <div class="tags" id="tabs"><button class="tag tab cur" data-t="home">Home &rsaquo;</button><button class="tag tab" data-t="defcon">DEFCON &rsaquo;</button><button class="tag tab" data-t="osc">OSC mon &rsaquo;</button><button class="tag tab" data-t="auto">Autosave &rsaquo;</button><button class="tag tab" data-t="net">Network &rsaquo;</button><button class="tag tab" data-t="disk">Disk &rsaquo;</button><button class="tag tab" data-t="if">Network interfaces &rsaquo;</button></div>
+    <div class="tags" id="tabs"><button class="tag tab cur" data-t="home">Home &rsaquo;</button><button class="tag tab" data-t="defcon">DEFCON &rsaquo;</button><button class="tag tab" data-t="osc">OSC mon &rsaquo;</button><button class="tag tab" data-t="auto">Autosave &rsaquo;</button><button class="tag tab" data-t="net">Network &rsaquo;</button><button class="tag tab" data-t="disk">Disk &rsaquo;</button><button class="tag tab" data-t="if">Network interfaces &rsaquo;</button><button class="tag tab" data-t="phone">Phone view &rsaquo;</button></div>
 
     <div id="v_home">
       <div id="hAdv"></div>
@@ -247,7 +254,7 @@ body *{letter-spacing:.04em}#app .title.serif{font-size:21px;transform:scaleX(.6
       <div class="sec"><span>Main and backup machines</span><i></i></div>
       <div class="note">Main = the machine running the show. Backup = the machine ready to take over. One of each; this Mac can be either. When the load rises, The Endurance tells you to prepare the switch to the backup.</div>
       <div id="nMach"></div>
-      <div class="tags"><button class="tag tb" id="nPa">Ping all</button><button class="tag tb" id="nSync" style="color:#39ff88;border-color:#39ff88">QLab sync</button></div>
+      <div class="tags"><button class="tag tb" id="nPa">Ping all</button></div>
       <div class="sec"><span>Wired connections</span><i></i></div>
       <div id="nWired"></div>
       <div class="sec"><span>Wireless connections</span><i></i></div>
@@ -259,6 +266,12 @@ body *{letter-spacing:.04em}#app .title.serif{font-size:21px;transform:scaleX(.6
       <div class="bar2"><div id="nBar"></div></div>
       <div class="note" id="nDst"></div>
       <div id="nHosts"></div>
+    </div>
+
+    <div id="v_phone" class="view">
+      <div class="note" style="text-align:center;margin:0 0 6px">The same page you see on the phone. It is shown only while this tab is open.</div>
+      <div class="hx" id="phBox"><div class="in"><iframe id="phFrame" title="Phone view"></iframe></div></div>
+      <div class="empty" id="phMsg">Press Start: the phone page is served by the monitor.</div>
     </div>
 
     <div class="credit serif">crafted by Francesco Lo Brano</div>
@@ -288,7 +301,7 @@ function swapcol(g){return g<1?"#39ff88":g<3?"#ff8a00":"#ff2d2d"}
 function nfit(t,max,k){var n=String(t).replace(/&[a-z]+;/g,"x").length||1;return Math.max(6,Math.min(max,Math.floor(k/n)))}
 function node(val,lab,c,blink,sub){
   return '<div class="nd'+(blink?' bl':'')+'" style="--c:'+c+'">'
-    +'<svg viewBox="0 0 80 64" aria-hidden="true"><polygon points="20,1 60,1 79,32 60,63 20,63 1,32"/></svg>'
+    +'<svg viewBox="0 0 76 76" aria-hidden="true"><polygon points="22.67,1 53.33,1 75,22.67 75,53.33 53.33,75 22.67,75 1,53.33 1,22.67"/></svg>'
     +'<div class="nt"><div class="nv" style="color:'+c+';font-size:'+nfit(val,sub?15:20,76)+'px">'+val+'</div>'
     +'<div class="ns" style="font-size:'+nfit(lab,8,60)+'px">'+lab+'</div>'+(sub?'<div class="nsub">'+sub+'</div>':'')+'</div></div>';
 }
@@ -337,8 +350,8 @@ function resTxt(r){var p=r.pr==null?"-":r.pr<=1?"normal":r.pr==2?"warn":"critica
   return "CPU "+(r.cpu==null?"-":Math.round(r.cpu))+"% | RAM "+(r.ram==null?"-":Math.round(r.ram))+"% | pressure "+p+" | swap "+(r.swap==null?"-":r.swap.toFixed(1))+"GB | temp "+(r.temp==null?"-":Math.round(r.temp)+"C")+" | DEFCON "+(r.lv||"-")}
 
 /* tabs: same pages as the browser (DEFCON, OSC monitor, Workspace autosave, Network), here with edit controls */
-var VIEWS={home:"v_home",defcon:"v_defcon",osc:"v_osc",auto:"v_auto",net:"v_net",disk:"v_disk",if:"v_if"};
-var NATIVE={home:"home",defcon:"defcon",osc:"osc",auto:"autosave",net:"network",disk:"disk",if:"ifaces"};
+var VIEWS={home:"v_home",defcon:"v_defcon",osc:"v_osc",auto:"v_auto",net:"v_net",disk:"v_disk",if:"v_if",phone:"v_phone"};
+var NATIVE={home:"home",defcon:"defcon",osc:"osc",auto:"autosave",net:"network",disk:"disk",if:"ifaces",phone:"phone"};
 function setTab(t){
   if(!VIEWS[t])return;
   TAB=t;
@@ -378,8 +391,23 @@ function render(){
   else if(TAB==="net")updNet(s);
   else if(TAB==="disk")updDisk(s);
   else if(TAB==="if")updIf(s);
+  updPhone(s);
   var g=$("bGo");g.className="btn "+(s.running?"stop":"go");g.firstChild.textContent=s.running?"Stop":"Start";
 }
+
+/* 0.9.1: Phone view: the page of the phone (http://127.0.0.1:<port>/) in a frame the size of a phone.
+   It is loaded only while this tab is open and the monitor runs, and emptied as soon as one of the two stops (nothing more is read). */
+var PH_URL="";
+function phH(){var f=$("phFrame"),r=$("scroll").getBoundingClientRect(),y=f.getBoundingClientRect().top;
+  f.style.height=Math.max(320,Math.floor(r.bottom-y-6))+"px"}
+function updPhone(s){
+  var on=TAB==="phone"&&s.running, u=on?"http://127.0.0.1:"+s.port+"/":"";
+  if(u!==PH_URL){PH_URL=u;$("phFrame").src=u||"about:blank"}
+  if(TAB!=="phone")return;
+  $("phBox").style.display=on?"":"none";$("phMsg").style.display=on?"none":"";
+  if(on)phH();
+}
+window.addEventListener("resize",function(){if(TAB==="phone"&&PH_URL)phH()});
 
 function renderHome(s){
   var sf=(s.state&&s.state.self)||{}, y=(s.state&&s.state.sys)||{}, d=s.state&&s.state.defcon;
@@ -504,7 +532,7 @@ function updDisk(s){
     setH("dkTiles","");setH("dkVols",'<div class="empty">'+(s.running?"Reading the disks...":"Start The Endurance first")+'</div>');setH("dkKey","");return}
   var d=x.sys,lv=d.lv||0;
   $("dkBig").textContent="DISK "+DK_TXT[lv];$("dkBig").style.color=DK_COL[lv];$("dkBox").style.setProperty("--c",DK_COL[lv]);
-  function tile(v,l,c){return '<div class="tile" style="border-color:'+c+'"><b style="color:'+c+'">'+v+'</b><span>'+l+'</span></div>'}
+  function tile(v,l,c){return '<div class="tile" style="border-color:'+c+';--bc:'+c+'"><b style="color:'+c+'">'+v+'</b><span>'+l+'</span></div>'}
   setH("dkTiles",tile(dkMb(d.r),"read",DK_COL[1])+tile(dkMb(d.w),"write",DK_COL[1])
     +tile(d.lat==null?"--":(d.lat<10?d.lat.toFixed(1):Math.round(d.lat))+" ms","latency",DK_COL[d.llv==null?0:d.llv]));
   setH("dkVols",(x.vols||[]).length?x.vols.map(function(v){
@@ -658,7 +686,6 @@ function pingAll(){
   (function nx(i){if(i>=ips.length)return;doPing(ips[i],function(){nx(i+1)})})(0);
 }
 $("nPa").onclick=pingAll;
-$("nSync").onclick=function(){showQsync()};
 (function(){var op=false;try{op=localStorage.getItem("endTimesOpen")==="1"}catch(e){}
   function ap(){$("times").style.display=op?"block":"none";$("tmArr").innerHTML=op?"&#9662;":"&#9656;"}
   $("tmHd").onclick=function(){op=!op;try{localStorage.setItem("endTimesOpen",op?"1":"0")}catch(e){}ap()};ap()})();
@@ -677,7 +704,7 @@ function menuItems(){
   return [["times","Monitoring times","Edit how often readings are taken; recommended values"],
           ["free","Free memory","Purge RAM (preshow) or close heavy apps"],
           ["key","Key app","The app you depend on most: watched more closely"],
-          ["qsync","QLab sync","Copy the main workspace to the backup, by hand (locked in SHOW)"],
+          ["awake","Keep awake","Display stays on, no sleep, no screensaver (battery or AC): "+(ST&&ST.awake?"ON":"OFF")],
           ["zoom","Zoom","Text size: "+zoomName()]];
 }
 function openMenu(){
@@ -689,7 +716,8 @@ $("bMenu").onclick=function(e){e.stopPropagation();$("menu").classList.contains(
 $("menu").onclick=function(e){
   var b=e.target.closest(".mi");if(!b)return;closeMenu();
   var k=b.getAttribute("data-k");
-  if(k==="times")showTimes();else if(k==="free")showFree();else if(k==="key")showKey();else if(k==="qsync")showQsync();else if(k==="zoom")showZoom();
+  if(k==="times")showTimes();else if(k==="free")showFree();else if(k==="key")showKey();else if(k==="zoom")showZoom();
+  else if(k==="awake"){var on=!(ST&&ST.awake);if(ST)ST.awake=on;send("awake",[on?"1":"0"])}
 };
 document.addEventListener("click",function(e){if(!e.target.closest("#menu"))closeMenu()});
 
@@ -775,7 +803,7 @@ function showKey(){
   open_("key",head("Key app")+'<div class="pt busy">Reading the open apps...</div>');
   if(ST&&ST.running){busy=true;send("keyapps")}else renderKey({list:[],key:(ST&&ST.state&&ST.state.key_name)||(ST&&ST.state&&ST.state.key_label)||(ST&&ST.state&&ST.state.key_app)||"QLab"},false);
 }
-var KEYINFO={"QLab":"Active cues of main and backup","Keynote":"Presentation, current slide, slides left","PowerPoint":"Presentation name and slides; video countdown with the OSCPoint add-in","Ableton Live":"Recording / not recording, time or bars (AbletonOSC)",
+var KEYINFO={"QLab":"Active cues of main and backup","PowerPoint":"Presentation name and slides; video countdown with the OSCPoint add-in","Ableton Live":"Recording / not recording, time or bars (AbletonOSC)",
  "Reaper":"Recording / not recording, time or bars (OSC)","Pro Tools":"Monitored only: no details reader yet","Smaart":"SPL level and metrics of every logging calibrated input (up to 6), from the Smaart API (needs the API enabled)","Arena":"Active clips with countdown (Resolume web server)",
  "Live Professor":"DSP load over OSC (enable Osc Control in LiveProfessor)","QLab + Live Professor":"QLab as key app, plus a small line with the LiveProfessor DSP load","Wireless Workbench":"Monitored only: no details reader yet","Compass":"Meyer Sound: monitored only","R1":"d&b audiotechnik: monitored only",
  "Millumin":"Monitored only: no details reader yet","vMix":"Active input with countdown (vMix on Windows)"};
@@ -805,31 +833,6 @@ function renderKey(d,live){
     busy=true;$("pbody").innerHTML=head("Key app")+'<div class="pt busy">Saving...</div>';send("keyapp",[v])}
   $("pNone").onclick=function(){save("")};
   $("pOk").onclick=function(){if(!kSel){$("tmsg").innerHTML='<div class="pw">Choose an app from the list, or press None.</div>';return}save(kSel)};
-}
-
-/* ---- QLab sync (main -> backup) ---- */
-function showQsync(){
-  if(isShow()){done("QLab sync",'<div class="pw">SHOW mode is on: sync is locked. Switch to EDIT mode first.</div>');return}
-  if(!ST||!ST.running){done("QLab sync",'<div class="pw">Start The Endurance first.</div>');return}
-  open_("qsync",head("QLab sync")+'<div class="pt">Compares the open workspace on this Mac (<b>main</b>) with the one on the <b>backup</b> and, after you confirm, copies the differences to the backup: cue order and groups, names, numbers, notes, colours, armed, flags, waits, continue modes, loops and times, master faders, fade targets, missing fades, groups and network (OSC) cues.<br><br>Nothing is deleted. Both workspaces must be open on their Macs, the backup must have no running cue, and this Mac must be set as <b>Main</b> in the Network tab. Do it before the show, then check the backup by hand.</div><div id="tmsg"></div>'+btns([["pCancel","Close","dim"],["pOk","Compare","go"]]));
-  $("pCancel").onclick=closePanel;
-  $("pOk").onclick=function(){busy=true;$("pbody").innerHTML=head("QLab sync")+'<div class="pt busy">Reading both workspaces (this can take a minute)...</div>';send("qsync",["compare"])};
-}
-function renderQsync(v){
-  if(panel!=="qsync")return;
-  var d=v.diff,ops=v.ops||[],lg=v.log||[];
-  var h=head("QLab sync");
-  if(lg.length){
-    var bad=lg.filter(function(x){return /^(FAIL|STOPPED)/.test(x)}).length;
-    h+='<div class="pt"><b>'+(bad?bad+' step(s) failed':'Done')+'</b>. Check the backup workspace by hand.</div><div class="pt" style="max-height:230px;overflow:auto;font-size:9px">'+lg.map(function(x){return '<span style="color:'+(/^(FAIL|STOPPED)/.test(x)?'#ff2d2d':'#39ff88')+'">'+esc(x)+'</span>'}).join("<br>")+'</div>'+btns([["pCancel","Close","dim"]]);
-    open_("qsync",h);$("pCancel").onclick=closePanel;return}
-  if(!d){h+='<div class="pw">No comparison available.</div>'+btns([["pCancel","Close","dim"]]);open_("qsync",h);$("pCancel").onclick=closePanel;return}
-  h+='<div class="pt"><b>'+d.n+'</b> change(s) to apply on the backup ('+d.cues_main+' cues on main, '+d.cues_backup+' on backup).'+(d.n?'':' The backup already matches.')+'</div>';
-  if(ops.length)h+='<div class="pt" style="max-height:200px;overflow:auto;font-size:9px">'+ops.map(esc).join("<br>")+(d.n>ops.length?'<br>...':'')+'</div>';
-  if(d.extra&&d.extra.length)h+='<div class="pt" style="font-size:9px;color:#ffd60a">'+d.extra.slice(0,12).map(esc).join("<br>")+'</div>';
-  open_("qsync",h+btns(d.n?[["pCancel","Cancel","dim"],["pOk","Apply to backup","stop"]]:[["pCancel","Close","dim"]]));
-  $("pCancel").onclick=closePanel;
-  if(d.n)$("pOk").onclick=function(){busy=true;$("pbody").innerHTML=head("QLab sync")+'<div class="pt busy">Writing to the backup...</div>';send("qsync",["apply"])};
 }
 
 /* ---- DEFCON help ---- */
@@ -868,6 +871,7 @@ $("mBtn").onclick=function(){
   $("pOk").onclick=function(){busy=true;$("pbody").innerHTML=head("Mode")+'<div class="pt busy">Changing mode...</div>';send("mode",[sh?"edit":"show"])}};
 function onResult(r){
   if(r.cmd==="mode"){if(!r.ok)done("Mode",'<div class="pw">'+esc(r.text||"Mode not changed.")+'</div>');else closePanel();return}
+  if(r.cmd==="awake"){if(!r.ok){if(ST)ST.awake=false;done("Keep awake",'<div class="pw">'+esc(r.text||"Not changed.")+'</div>')}return}
   if(r.cmd==="netsel"){if(!r.ok)done("Network interfaces",'<div class="pw">'+esc(r.text||"Not saved.")+'</div>');return}
   if(r.cmd==="start"&&!r.ok&&/^NETSEL/.test(r.text||"")){closePanel();setTab("if");return}
   if(r.cmd==="start"){if(!r.ok)done("Start failed",'<div class="pw">'+esc(r.text||"Could not start The Endurance.")+'</div>');else closePanel();return}
@@ -894,10 +898,6 @@ function onResult(r){
   if(r.cmd==="call"){var cb=document.querySelector('[data-act="call"][data-ip="'+CALLIP+'"]');
     if(cb){cb.textContent=r.ok?"Called":"No answer";setTimeout(function(){cb.textContent="Call"},2000)}
     if(!r.ok)done("Call",'<div class="pw">'+esc(r.text||"Not delivered.")+'</div>');return}
-  if(r.cmd==="qsync-compare"||r.cmd==="qsync-apply"){
-    if(!r.ok){busy=false;done("QLab sync",'<div class="pw">'+esc(r.text||"Not done.")+'</div>');return}
-    send("qsync",["data"]);return}
-  if(r.cmd==="qsync"){busy=false;if(r.ok)renderQsync(r.data||{});else done("QLab sync",'<div class="pw">'+esc(r.text||"No answer.")+'</div>');return}
   if(r.cmd==="keyapp"){if(!r.ok)done("Key app",'<div class="pw">'+esc(r.text||"Not saved.")+'</div>');else closePanel();return}
   if(r.cmd==="ping"){
     var ip=r.ip;delete PINGING[ip];

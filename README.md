@@ -2,19 +2,19 @@
 
 A show-risk monitor for live-show Macs. It watches the machine that runs your show (QLab and other key apps), tells you at a glance how close it is to trouble, and serves everything as a web page you can open from your phone.
 
-Crafted by Francesco Lo Brano. Version 0.9.0 (pre-release).
+Crafted by Francesco Lo Brano. Version 0.9.1 (pre-release).
 
 > **Status: pre-release.** Developed and used on real shows, but several features have only been tested with simulations. See [Tested / untested](#tested--untested).
 
 ## What it does
 
 - **DEFCON level (5 to 1):** a single risk score built from CPU, per-core load, RAM and memory pressure, swap, temperature, thermal limit, disk and key-app usage, with a history log (exportable as PDF/CSV).
-- **Key app monitoring:** QLab (active cue timers over OSC), Keynote, Reaper, Smaart (multi-input SPL), PowerPoint, Live Professor (DSP load) and a "QLab + Live Professor" combined mode. More readers are marked beta.
-- **Main / backup Macs:** reads other Macs running The Endurance or QLab on the network, pings, and a manual QLab main-to-backup sync (locked in SHOW mode).
+- **Key app monitoring:** QLab (active cue timers over OSC), Reaper, Smaart (multi-input SPL), PowerPoint, Live Professor (DSP load) and a "QLab + Live Professor" combined mode. More readers are marked beta.
+- **Main / backup Macs:** reads other Macs running The Endurance or QLab on the network, the active cues of the backup, pings, Pull info and Call.
 - **Network and disk views:** interfaces, device discovery, disk space, throughput, latency and S.M.A.R.T. status.
 - **OSC monitor:** live view of OSC messages on chosen interfaces.
 - **Workspace autosave** for QLab, **EDIT / SHOW** modes, and an opt-in choice of which network ports the app may touch.
-- Runs with a native control window on the Mac and a web page designed for Safari on iPhone (default port `8080`).
+- Runs with a native control window on the Mac and a web page designed for Safari on iPhone (default port `8080`). The **Phone view** tab shows that same page inside the Mac window.
 
 Everything is local. Nothing is sent to the internet, and the browser is never opened automatically.
 
@@ -34,26 +34,28 @@ Everything is local. Nothing is sent to the internet, and the browser is never o
 
 ## Repository layout
 
+The source files sit at the root of the repository. In the app they go inside `The_Endurance.app/Contents/`:
+
 ```
-The_Endurance.app/Contents/
-  MacOS/launcher                   bash launcher and control commands
-  Resources/endurance.py           monitor and web server (Python standard library only)
-  Resources/endurance_temp.py      CPU temperature reader (IOKit), run as a separate process
-  Resources/endurance_window.js    control window (JXA + WebKit)
-  Resources/window.html            control window page
-  Info.plist
+launcher                 -> MacOS/launcher                 bash launcher and control commands
+endurance.py             -> Resources/endurance.py         monitor and web server (Python standard library only)
+endurance_temp.py        -> Resources/endurance_temp.py    CPU temperature reader (IOKit), run as a separate process
+endurance_window.js      -> Resources/endurance_window.js  control window (JXA + WebKit)
+window.html              -> Resources/window.html          control window page
+oui.gz, AppIcon.icns     -> Resources/                     network vendor list, app icon
+Info.plist               -> Info.plist
 ```
 
 The bundled Python runtimes (`python-aarch64`, `python-x86_64`) are not in the repository. They are included only in the zip attached to each release. To run from source, use any Python 3 with `python3 endurance.py`.
 
 ## Tested / untested
 
-Tested on real Macs (Apple Silicon, MacBook Pro and Air): the core monitor, DEFCON, QLab cue timers, Smaart multi-input SPL and Live Professor DSP load.
+Tested on real Macs (Apple Silicon, MacBook Pro and Air): the core monitor, DEFCON, QLab cue timers, Smaart multi-input SPL, Live Professor DSP load, and the 0.9.1 control window (octagon look, Phone view, start from a folder with spaces in its name).
 
 Not yet tested on real hardware or workspaces:
 
-- QLab main-to-backup sync
-- Call between two Macs
+- Pull info and Call between two Macs
+- Keep awake (screensaver and sleep left alone for a long time)
 - PowerPoint through OSC (OSCPoint) and PowerPoint Automation
 - Quit from the Dock menu
 - Beta key-app readers (Ableton, Arena, vMix and others)

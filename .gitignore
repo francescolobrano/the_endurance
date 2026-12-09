@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+# Bundled Python runtimes are distributed in Releases, not in the repository
+python-aarch64/
+python-x86_64/
